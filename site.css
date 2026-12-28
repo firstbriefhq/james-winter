@@ -39,6 +39,7 @@ html{scroll-padding-top:170px}
 .q[open] p{animation:ans .25s var(--ease-out)}@keyframes ans{from{opacity:0;transform:translateY(-6px)}}
 .pop,.rv{animation:pop .4s var(--ease-out)}@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
 .dot{animation-iteration-count:4}.bb::after{animation-iteration-count:2}
+@media(min-width:1021px){body:has(.cg) section:first-of-type h1,body:has(.cg) section:first-of-type h1~p{max-width:calc(100vw - 510px)}}
 @media(hover:none){.b:hover,.rc.go:hover,.bar:hover .bb,.rc:hover .ar{transform:none}.b:active,.bar:active .bb{transform:scale(.97)}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){.b,.bb{transition:background .2s ease}.b:hover,.b:active,.bar:hover .bb,.bar:active .bb{transform:none}.q[open] p,.pop,.rv,.dot,.bb::after{animation:none}}
