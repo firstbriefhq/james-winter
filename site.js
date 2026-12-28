@@ -56,5 +56,36 @@ class DCLogic {
     const view = document.getElementById('page').content, app = document.getElementById('app'), page = new Page({});
     page._draw = () => { const f = document.createElement('div'); make({ nodeType: 1, localName: 'sc-for', getAttribute: (k) => (k === 'as' ? '_' : '{{ _one }}'), childNodes: view.childNodes }, { ...page.renderVals(), _one: [0] }, f); match(app, f); };
     page._draw(); if (page.componentDidMount) page.componentDidMount();
+    reveal(app);
   };
+  // Sections settle in once as they come into view. Uses element.animate, so nothing is hidden if this never runs,
+  // and redraws (filters, pop-ups) cannot undo it. The first screen, header and footer never move.
+  function units(el, out) {
+    const kids = [...el.children].filter((k) => !/^(SCRIPT|STYLE|BR)$/.test(k.tagName));
+    if (el.matches('.c,.q,.ca,table,figure,li,h1,h2,h3,p,a,img,svg,form,button') || !kids.length) { out.push(el); return; }
+    const text = [...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim());
+    const look = getComputedStyle(el), box = look.borderTopWidth !== '0px' || (look.backgroundColor !== 'rgba(0, 0, 0, 0)' && el.tagName !== 'SECTION');
+    const parts = el.matches('section,.w') || el.querySelector('.c,.q,table,figure,img');
+    if (text || box || !parts) { out.push(el); return; } // a heading with its text moves as one block
+    kids.forEach((k) => units(k, out));
+  }
+  function reveal(app) {
+    if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, all = new Map(), list = [];
+    app.querySelectorAll('section').forEach((s) => { if (!s.parentElement.closest('section')) units(s, list); });
+    const io = new IntersectionObserver((seen) => {
+      let n = 0;
+      seen.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const a = all.get(e.target); io.unobserve(e.target); all.delete(e.target);
+        a.effect.updateTiming({ delay: Math.min(n++, 5) * 60 }); a.play();
+      });
+    }, { rootMargin: '100000px 0px -8% 0px' });
+    list.filter((el) => el.getBoundingClientRect().top > innerHeight * 0.92).forEach((el) => {
+      const a = el.animate(calm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 600, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' });
+      a.pause(); all.set(el, a); io.observe(el);
+    });
+    addEventListener('beforeprint', () => { io.disconnect(); all.forEach((a) => a.finish()); all.clear(); });
+  }
 })();

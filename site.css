@@ -32,3 +32,13 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 @media(max-width:940px){.bx,.bd,.thu{display:none}}
 @media(max-width:640px){.bar{font-size:16px;min-height:58px;gap:12px;justify-content:space-between;padding:8px 16px}.bb{font-size:15px;padding:9px 14px}.pop{grid-template-columns:minmax(0,1fr);border-radius:22px}.pph{display:none}.pc b{font-size:26px}.cp{font-size:15px;line-height:1.4}.cp th,.cp td{padding:14px 8px!important;font-size:15px!important}.cp svg{display:none}.sc th,.sc td{padding-left:6px!important;padding-right:4px!important;font-size:16px}.mb{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #E8DDE2;padding:10px 16px;align-items:center;justify-content:space-between;gap:12px}.pg{padding-bottom:78px}.q p{padding-right:0}.c{padding:24px}.hb .b{width:100%}.rv{border-radius:22px}.rvb{padding:24px 22px}.rvh{padding:18px 70px 16px 22px}.rvf{padding:14px 22px}.rn{display:none}.rvf .b{padding:11px 18px!important;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.b,.bb,.rc,.rc .ar{transition:none}.rc:hover{transform:none}.dot,.bb::after,.ov,.pop,.rv{animation:none}}
+/* Motion: one curve, short distances, nothing loops for long */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+html{scroll-padding-top:170px}
+.b,.bb{transition:background .2s ease,box-shadow .2s ease,transform .16s var(--ease-out)}.b:active,.bar:active .bb{transform:scale(.97)}
+.q[open] p{animation:ans .25s var(--ease-out)}@keyframes ans{from{opacity:0;transform:translateY(-6px)}}
+.pop,.rv{animation:pop .4s var(--ease-out)}@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.dot{animation-iteration-count:4}.bb::after{animation-iteration-count:2}
+@media(hover:none){.b:hover,.rc.go:hover,.bar:hover .bb,.rc:hover .ar{transform:none}.b:active,.bar:active .bb{transform:scale(.97)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.b,.bb{transition:background .2s ease}.b:hover,.b:active,.bar:hover .bb,.bar:active .bb{transform:none}.q[open] p,.pop,.rv,.dot,.bb::after{animation:none}}
